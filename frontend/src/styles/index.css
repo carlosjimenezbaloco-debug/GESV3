@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables personalizadas */
+:root {
+  --color-primary: #1e3a5f;
+  --color-primary-light: #3b5998;
+  --color-gray: #f3f4f6;
+  --color-red: #dc2626;
+  --color-yellow: #f59e0b;
+  --color-green: #10b981;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos globales */
+body {
+  @apply font-sans text-gray-800 bg-gray-50;
+}
+
+/* Cards */
+.card {
+  @apply bg-white rounded-lg shadow-card p-6 border border-gray-200;
+}
+
+.card-hover {
+  @apply card hover:shadow-md transition-shadow;
+}
+
+/* Botones */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-colors;
+}
+
+.btn-primary {
+  @apply btn bg-primary-500 text-white hover:bg-primary-600;
+}
+
+.btn-secondary {
+  @apply btn bg-gray-200 text-gray-800 hover:bg-gray-300;
+}
+
+.btn-danger {
+  @apply btn bg-alerta-rojo text-white hover:bg-red-700;
+}
+
+.btn-sm {
+  @apply px-3 py-1 text-sm;
+}
+
+.btn-lg {
+  @apply px-6 py-3 text-lg;
+}
+
+/* Alert badges */
+.alert-rojo {
+  @apply px-3 py-1 rounded-full text-sm font-semibold bg-alerta-rojo/20 text-alerta-rojo;
+}
+
+.alert-amarillo {
+  @apply px-3 py-1 rounded-full text-sm font-semibold bg-alerta-amarillo/20 text-alerta-amarillo;
+}
+
+.alert-verde {
+  @apply px-3 py-1 rounded-full text-sm font-semibold bg-alerta-verde/20 text-alerta-verde;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply inline-block animate-spin;
+}
+
+/* Utility classes */
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
