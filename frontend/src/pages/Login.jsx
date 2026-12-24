@@ -4,8 +4,8 @@ import { useAuth } from '../context/AuthContext';
 import GiaMascota from '../components/GiaMascota';
 
 export default function Login() {
-  const [email, setEmail] = useState('admin@gestion-aprendices.local');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
   const [campo, setCampo] = useState('');
@@ -68,6 +68,7 @@ export default function Login() {
                 onBlur={() => setCampo('')}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                 placeholder="tu@correo.com"
+                required
                 disabled={cargando}
               />
             </div>
@@ -85,6 +86,7 @@ export default function Login() {
                 onBlur={() => setCampo('')}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                 placeholder="••••••••"
+                required
                 disabled={cargando}
               />
             </div>
@@ -105,12 +107,6 @@ export default function Login() {
               {cargando ? 'Iniciando sesión...' : 'Iniciar Sesión'}
             </button>
           </form>
-
-          {/* Footer */}
-          <div className="mt-6 pt-6 border-t border-gray-200 text-center text-sm text-gray-600">
-            <p>Demo: admin@gestion-aprendices.local</p>
-            <p>Password: admin123</p>
-          </div>
         </div>
       </div>
     </div>
