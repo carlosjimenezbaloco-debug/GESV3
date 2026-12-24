@@ -1,8 +1,31 @@
+import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link } from 'react-router-dom';
+import GiaMascota from '../components/GiaMascota';
+
+// Cómo reacciona Gia según el color de la tarjeta
+const ANIMO_POR_COLOR = {
+  rojo: 'preocupada',
+  amarillo: 'atenta',
+  azul: 'curiosa',
+  verde: 'tranquila'
+};
+
+// Última sesión que Gia ya saludó, para celebrar solo al ingresar
+let sesionSaludada = null;
 
 export default function Dashboard() {
-  const { usuario, logout } = useAuth();
+  const { usuario, token, logout } = useAuth();
+  const [saludando, setSaludando] = useState(() => token !== sesionSaludada);
+  const [tarjeta, setTarjeta] = useState(null);
+
+  useEffect(() => {
+    sesionSaludada = token;
+    const espera = setTimeout(() => setSaludando(false), 3200);
+    return () => clearTimeout(espera);
+  }, [token]);
+
+  const animo = tarjeta ? ANIMO_POR_COLOR[tarjeta.color] : saludando ? 'celebra' : 'tranquila';
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -24,6 +47,19 @@ export default function Dashboard() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 py-8">
+        {/* Gia */}
+        <div className="card mb-8 flex items-center gap-4 sm:gap-6">
+          <GiaMascota animo={animo} tamano={112} />
+          <div className="min-w-0">
+            <h2 className="text-xl font-bold text-primary-600">
+              {tarjeta ? tarjeta.titulo : `¡Hola${usuario?.nombre ? `, ${usuario.nombre}` : ''}!`}
+            </h2>
+            <p className="text-gray-600">
+              {tarjeta ? tarjeta.mensaje : 'Soy Gia. Toca un indicador y te cuento qué muestra.'}
+            </p>
+          </div>
+        </div>
+
         {/* KPIs */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <KPICard
@@ -31,24 +67,32 @@ export default function Dashboard() {
             valor="24"
             color="rojo"
             icono="⚠️"
+            mensaje="Aprendices que necesitan apoyo para no desertar."
+            alSenalar={setTarjeta}
           />
           <KPICard
             titulo="Comités Activos"
             valor="5"
             color="amarillo"
             icono="📋"
+            mensaje="Comités abiertos que esperan una decisión."
+            alSenalar={setTarjeta}
           />
           <KPICard
             titulo="Medidas en Curso"
             valor="18"
             color="azul"
             icono="📝"
+            mensaje="Medidas que todavía necesitan seguimiento."
+            alSenalar={setTarjeta}
           />
           <KPICard
             titulo="Tasa de Deserción"
             valor="3.2%"
             color="verde"
             icono="📊"
+            mensaje="Porcentaje de aprendices que dejaron su formación."
+            alSenalar={setTarjeta}
           />
         </div>
 
@@ -111,7 +155,7 @@ export default function Dashboard() {
   );
 }
 
-function KPICard({ titulo, valor, color, icono }) {
+function KPICard({ titulo, valor, color, icono, mensaje, alSenalar }) {
   const colorClasses = {
     rojo: 'bg-red-50 border-red-200',
     amarillo: 'bg-yellow-50 border-yellow-200',
@@ -127,7 +171,11 @@ function KPICard({ titulo, valor, color, icono }) {
   };
 
   return (
-    <div className={`card border ${colorClasses[color]}`}>
+    <div
+      className={`card border ${colorClasses[color]}`}
+      onPointerEnter={() => alSenalar({ titulo, color, mensaje })}
+      onPointerLeave={(e) => e.pointerType === 'mouse' && alSenalar(null)}
+    >
       <div className="flex items-start justify-between">
         <div>
           <p className="text-gray-600 text-sm font-medium">{titulo}</p>

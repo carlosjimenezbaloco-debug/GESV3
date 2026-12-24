@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import GiaMascota from '../components/GiaMascota';
 
 export default function Login() {
   const [email, setEmail] = useState('admin@gestion-aprendices.local');
   const [password, setPassword] = useState('admin123');
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState('');
+  const [campo, setCampo] = useState('');
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -15,6 +17,7 @@ export default function Login() {
     e.preventDefault();
     setCargando(true);
     setError('');
+    setCampo(''); // al deshabilitarse, el campo no siempre avisa que perdió el foco
 
     const resultado = await login(email, password);
 
@@ -27,11 +30,22 @@ export default function Login() {
     setCargando(false);
   };
 
+  const animo = cargando
+    ? 'pensando'
+    : campo === 'password'
+      ? 'clave'
+      : campo === 'email'
+        ? 'curiosa'
+        : error
+          ? 'preocupada'
+          : 'tranquila';
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center px-4 py-8">
       <div className="w-full max-w-md">
         {/* Logo / Header */}
         <div className="text-center mb-8">
+          <GiaMascota animo={animo} tamano={176} className="mx-auto mb-4" />
           <h1 className="text-4xl font-bold text-white mb-2">GIA</h1>
           <p className="text-primary-100">
             Gestión Integral de Aprendices - SENA
@@ -50,6 +64,8 @@ export default function Login() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                onFocus={() => setCampo('email')}
+                onBlur={() => setCampo('')}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                 placeholder="tu@correo.com"
                 disabled={cargando}
@@ -65,6 +81,8 @@ export default function Login() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                onFocus={() => setCampo('password')}
+                onBlur={() => setCampo('')}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                 placeholder="••••••••"
                 disabled={cargando}

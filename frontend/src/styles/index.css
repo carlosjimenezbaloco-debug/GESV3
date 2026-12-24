@@ -78,3 +78,13 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Mascota Gia: el fondo es el retrato fijo que se ve si no hay WebGL */
+.gia-mascota {
+  @apply rounded-full overflow-hidden shrink-0;
+  background: radial-gradient(circle, #04050c 0 46%, #7df3ff 48%, #3f6bff 52%, #1a1650 66%, #06070f 90%);
+}
+
+.gia-mascota canvas {
+  @apply block w-full h-full;
+}
